@@ -213,7 +213,7 @@ export default function Home() {
                   </div>
                   <div className="col-md-4">
                     <i className="bi bi-geo-alt-fill contact-icon" />
-                    <p>Newport Beach, CA</p>
+                    <p>Costa Mesa, CA</p>
                   </div>
                 </div>
               </div>

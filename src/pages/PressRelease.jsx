@@ -15,7 +15,7 @@ const MEDIA_ASSETS = [
   ] },
   { label: 'High-resolution screenshots', links: [{ href: '/images/DontCrack/Screenshots/1.png', text: 'Screenshot 1' }, { href: '/images/DontCrack/Screenshots/2.png', text: 'Screenshot 2' }, { href: '/images/DontCrack/Screenshots/4.png', text: 'Screenshot 4' }, { href: '/images/DontCrack/Screenshots/5.png', text: 'Screenshot 5' }] },
   { label: 'Gameplay trailer', links: [{ href: '/images/DontCrack/Don\'t Crack Trailer.mp4', text: 'Gameplay Trailer (MP4)' }] },
-  { label: 'Studio logo', links: [{ href: '/images/RayleighStudiosImage.png', text: 'Studio Logo' }, { href: '/images/RayleighStudiosLogoRound.png', text: 'Studio Logo (Round)' }] },
+  { label: 'Studio logo', links: [{ href: '/images/RayleighStudiosImage.png', text: 'Studio Logo' }] },
   { label: 'Character art', links: [{ href: '/images/DontCrack/Bird.png', text: 'Bird Character' }] },
 ];
 
@@ -28,7 +28,7 @@ export default function PressRelease() {
         <div className="press-date-location">
           <strong>FOR IMMEDIATE RELEASE</strong>
           <br />
-          Newport Beach, CA – March 13, 2026
+          Costa Mesa, CA – March 13, 2026
         </div>
         <h1 className="press-headline">
           Rayleigh Studios Announces Don't Crack! A Vibrant, Rage-Inducing Platformer About Flying Home in a Fragile Eggshell
@@ -73,7 +73,7 @@ export default function PressRelease() {
 
       <div className="press-body">
         <p>
-          <strong>Newport Beach, CA – March 13, 2026</strong> – Rayleigh Studios, an independent game development studio founded by solo developer Porter Killian, is excited to announce Don't Crack!, a fast-paced cartoon-styled platformer where players take flight as an unhatched chick navigating the world from inside its fragile eggshell. Blending precision controls, chaotic environments, and a playful art style, Don't Crack! delivers a unique mix of challenge, charm, and pure panic.
+          <strong>COSTA MESA, CA – March 13, 2026</strong> – Rayleigh Studios, an independent game development studio based in Costa Mesa, California founded by solo developer Porter Killian, is excited to announce Don't Crack!, a fast-paced cartoon-styled platformer where players take flight as an unhatched chick navigating the world from inside its fragile eggshell. Blending precision controls, chaotic environments, and a playful art style, Don't Crack! delivers a unique mix of challenge, charm, and pure panic.
         </p>
 
         <p>
@@ -110,7 +110,7 @@ export default function PressRelease() {
         <div className="press-boilerplate">
           <h3>About Rayleigh Studios</h3>
           <p style={{ color: 'var(--text-muted)', lineHeight: 1.8, margin: 0 }}>
-            Rayleigh Studios is an independent game development studio founded by solo developer Porter Killian. Based in Newport Beach, California, the studio focuses on creating vibrant, cartoon-styled games that blend creativity with technical precision. Don't Crack! is the studio's debut title, marking the beginning of its journey into indie game development. Porter Killian creates both the art and code behind his games, with a background in Computer Science and Art from the University of Pennsylvania. For more information, visit <Link to="/" style={{ color: 'var(--accent-blue)' }}>www.rayleighstudios.com</Link>.
+            Rayleigh Studios is an independent game development studio based in Costa Mesa, California led by solo developer Porter Killian. The studio focuses on creating vibrant, cartoon-styled games that blend creativity with technical precision. Don't Crack! is the studio's debut title, marking the beginning of its journey into indie game development. Porter Killian creates both the art and code behind his games, with a background in Computer Science and Art from the University of Pennsylvania. For more information, visit <Link to="/" style={{ color: 'var(--accent-blue)' }}>www.rayleighstudios.com</Link>.
           </p>
         </div>
 

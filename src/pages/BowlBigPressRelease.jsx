@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import PressAssetItem from '../components/press/PressAssetItem';
 import useDocumentTitle from '../hooks/useDocumentTitle';
 
@@ -29,101 +30,168 @@ const MEDIA_ASSETS = [
     ],
   },
   {
+    label: 'Announcement trailer',
+    links: [
+      { href: '/images/BowlBig/GIFS/trailer.mp4', text: 'Announcement Trailer (MP4)' },
+    ],
+  },
+  {
     label: 'Studio logo',
     links: [
       { href: '/images/RayleighStudiosImage.png', text: 'Studio Logo' },
-      { href: '/images/RayleighStudiosLogoRound.png', text: 'Studio Logo (Round)' },
     ],
   },
 ];
 
 export default function BowlBigPressRelease() {
-  useDocumentTitle('Bowl Big Press Kit | Rayleigh Studios');
+  useDocumentTitle('Bowl Big Announcement Trailer | Rayleigh Studios');
 
   return (
     <div className="container press-release">
       <div className="press-header">
-        <div className="press-logo">Bowl Big Press Kit</div>
+        <div className="press-logo">Bowl Big Announcement Trailer</div>
         <div className="press-date-location">
           <strong>FOR IMMEDIATE RELEASE</strong>
+          <br />
+          Costa Mesa, CA — August 3, 2026
         </div>
-        <h1 className="press-headline">Bowl Big</h1>
+        <h1 className="press-headline">
+          This is Not Your Parents Bowling: Announcing an Exponential-Scaling Incremental Sports Title on Steam
+        </h1>
         <p className="press-subheadline">
-          An Incremental Bowling Game Where Your Goal Is Simple: Make Your Score as Big as Possible
+          Bowl Big flips traditional bowling on its head, turning a classic pastime into an exponential-scaling incremental game where numbers go sky-high.
         </p>
+      </div>
+
+      <div className="press-gameplay-gif" style={{
+        margin: '3rem 0',
+        textAlign: 'center',
+        maxWidth: '100%'
+      }}>
+        <video
+          src="/images/BowlBig/GIFS/HeaderGif.mp4"
+          autoPlay
+          loop
+          muted
+          playsInline
+          style={{
+            maxWidth: '100%',
+            height: 'auto',
+            borderRadius: '8px',
+            boxShadow: '0 4px 20px rgba(0, 0, 0, 0.3)'
+          }}
+        >
+          Your browser does not support the video tag.
+        </video>
       </div>
 
       <div className="press-boilerplate" style={{ marginTop: 0, marginBottom: '2rem' }}>
         <h3>Fact Sheet</h3>
         <p style={{ color: 'var(--text-muted)', lineHeight: 1.8, marginBottom: '1rem' }}>
+          <strong>Announcement Date:</strong> August 3, 2026<br />
           <strong>Release Date:</strong> Late 2026<br />
-          <strong>Platforms:</strong> PC<br />
+          <strong>Platforms:</strong> PC (Steam)<br />
           <strong>Player Modes:</strong> Single-player<br />
-          <strong>Age Rating:</strong> PG-13<br />
+          <strong>Age Rating:</strong> Not rated<br />
           <strong>Languages:</strong> English
         </p>
       </div>
 
       <div className="press-body">
         <p>
-          Bowl Big is an incremental bowling game. Your goal is simple: make your score as big as possible.
+          <strong>COSTA MESA, CA — August 3, 2026</strong> — Rayleigh Studios has officially announced that one of the oldest sports in the world is getting a massive, chaotic upgrade. Bowl Big is an upcoming casual, indie sports title that flips traditional bowling on its head, turning a classic pastime into an exponential-scaling incremental game where numbers go sky-high.
         </p>
 
         <p>
-          Start small with a single pin and work your way up through upgrade systems and tougher bowling challenges. Every throw helps you grow stronger, unlock new mechanics, and push your points higher than ever before.
+          Unlike standard ten-pin bowling, Bowl Big introduces a frenetic incremental gameplay loop. Players start small but quickly scale up, unlocking a deep tech tree to fully upgrade every aspect of their bowling experience. Watch as a single pin multiplies into hundreds, transforming the lane into a highly satisfying, physics-defying cascade of destruction.
         </p>
 
-        <h2 className="press-section-title">Upgrade Systems</h2>
-
-        <h3 style={{ color: 'var(--text-light)', marginBottom: '0.75rem' }}>Tech Tree</h3>
-        <p>
-          A classic incremental progression system where you improve your bowling setup. Upgrades include:
-        </p>
-        <ul style={{ color: 'var(--text-light)', lineHeight: 2, marginBottom: '1.5rem' }}>
-          <li>More pins</li>
-          <li>Higher multipliers</li>
-          <li>Increased bowling difficulty for bigger rewards</li>
-          <li>New gameplay mechanics</li>
-        </ul>
-        <p style={{ marginBottom: '2rem' }}>
-          The more upgrades you buy, the faster your score climbs.
-        </p>
-
-        <h3 style={{ color: 'var(--text-light)', marginBottom: '0.75rem' }}>Pin Upgrade Menu</h3>
-        <p>
-          Upgrade your individual pins using the points you earn. Pins can be improved by:
-        </p>
+        <h2 className="press-section-title">Key Features Include:</h2>
         <ul style={{ color: 'var(--text-light)', lineHeight: 2, marginBottom: '2rem' }}>
-          <li>Increasing the points by ranking up</li>
-          <li>Adding special modifiers that increase score multipliers</li>
+          <li>
+            <strong>Topple Hundreds of Pins at Once:</strong> Start with one then break past the classic ten-pin limit and trigger massive chain reactions of falling pins.
+          </li>
+          <li>
+            <strong>Deep Tech Tree Upgrades:</strong> Unlock powerful upgrades to continuously scale your ball abilities, pin count, and score multipliers.
+          </li>
+          <li>
+            <strong>Tactical Pin Synergies &amp; Ball Power Presets:</strong> Deploy game-changing pin synergies to compound your point values, and swap custom ball presets to adapt to lane changes.
+          </li>
+          <li>
+            <strong>High-Risk Multipliers:</strong> Choose higher difficulty levels that add obstacles to the lane, exchanging a greater challenge for outrageous score multipliers.
+          </li>
         </ul>
 
-        <h2 className="press-section-title">Two Ways to Bowl</h2>
-
-        <h3 style={{ color: 'var(--text-light)', marginBottom: '0.75rem' }}>Click and Drag</h3>
-        <p style={{ marginBottom: '1.5rem' }}>
-          Aim and throw by dragging your mouse. Add spin by moving your mouse left and right while sliding it forwards.
-        </p>
-
-        <h3 style={{ color: 'var(--text-light)', marginBottom: '0.75rem' }}>Timing Mode</h3>
         <p>
-          A precision-based bowling mode where you have to time your bowl with moving sliders. Time your clicks to lock in:
+          Gamers ready to watch their scores explode can check out the game and{' '}
+          <a
+            href="https://store.steampowered.com/app/4691240/Bowl_Big/"
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ color: 'var(--accent-blue)' }}
+          >
+            add it to their wishlists today
+          </a>
+          .
         </p>
-        <ul style={{ color: 'var(--text-light)', lineHeight: 2, marginBottom: '2rem' }}>
-          <li>Power</li>
-          <li>Spin</li>
-        </ul>
 
-        <h2 className="press-section-title">Difficulty Modes</h2>
-        <p style={{ marginBottom: '1.5rem' }}>
-          Unlock harder bowling challenges through the Tech Tree for much bigger rewards. Higher difficulty means more obstacles—but also far more points.
+        <p>
+          Coming in late 2026. Download the announce trailer{' '}
+          <a
+            href="/images/BowlBig/GIFS/trailer.mp4"
+            download
+            style={{ color: 'var(--accent-blue)' }}
+          >
+            here
+          </a>
+          .
         </p>
-        <ul style={{ color: 'var(--text-light)', lineHeight: 2, marginBottom: '2rem' }}>
-          <li><strong>Easy Mode:</strong> No obstacles.</li>
-          <li><strong>Normal Mode:</strong> One stationary wall stands in your way.</li>
-          <li><strong>Hard Mode:</strong> Two stationary walls make things much more difficult.</li>
-          <li><strong>Nightmare Mode:</strong> Two stationary walls and one moving wall.</li>
-        </ul>
+
+        <div className="press-boilerplate">
+          <h3>About Rayleigh Studios</h3>
+          <p style={{ color: 'var(--text-muted)', lineHeight: 1.8, margin: 0 }}>
+            Rayleigh Studios is an independent game development studio based in Costa Mesa, California led by solo developer, Porter Killian. Founded on the principle of Rayleigh scattering and the idea of creating light and opening up a world of visual fun, the studio focuses on creating challenging, engaging, and highly satisfying indie titles that make classic concepts better. For more information, visit{' '}
+            <Link to="/" style={{ color: 'var(--accent-blue)' }}>
+              www.rayleighstudios.com
+            </Link>
+            .
+          </p>
+        </div>
+
+        <div className="press-boilerplate" style={{ marginTop: '2rem' }}>
+          <h3>Media Contacts</h3>
+          <p style={{ color: 'var(--text-muted)', lineHeight: 1.8, margin: 0 }}>
+            <strong>Steam Page:</strong>{' '}
+            <a
+              href="https://store.steampowered.com/app/4691240/Bowl_Big/"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ color: 'var(--accent-blue)' }}
+            >
+              store.steampowered.com/app/4691240/Bowl_Big
+            </a>
+            <br />
+            <strong>Press Kit:</strong>{' '}
+            <Link to="/bowl-big-press-release" style={{ color: 'var(--accent-blue)' }}>
+              rayleighstudios.com/bowl-big-press-release
+            </Link>
+            <br />
+            <strong>Email:</strong>{' '}
+            <a href="mailto:press@rayleighstudios.com" style={{ color: 'var(--accent-blue)' }}>
+              press@rayleighstudios.com
+            </a>
+            <br />
+            <strong>YouTube:</strong>{' '}
+            <a
+              href="https://www.youtube.com/@Rayleigh-Studios"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ color: 'var(--accent-blue)' }}
+            >
+              @Rayleigh-Studios
+            </a>
+          </p>
+        </div>
 
         <div className="press-media-assets">
           <h3>Media Assets Available</h3>
