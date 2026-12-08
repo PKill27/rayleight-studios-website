@@ -1,3 +1,5 @@
+import { steamLink } from '../data/games';
+
 export default function Footer() {
   return (
     <footer className="footer">
@@ -9,12 +11,26 @@ export default function Footer() {
           </div>
           <div className="col-md-6 text-md-end">
             <div className="social-links">
-              <a href="https://www.youtube.com/@Rayleigh-Studios" target="_blank" rel="noopener noreferrer">
-                <i className="bi bi-youtube" />
+              <a
+                href="https://www.youtube.com/@Rayleigh-Studios"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Rayleigh Studios on YouTube"
+                title="YouTube"
+              >
+                <i className="bi bi-youtube" aria-hidden="true" />
               </a>
-              <a href="#"><i className="bi bi-discord" /></a>
-              <a href="https://store.steampowered.com/app/4163290/Dont_Crack/" target="_blank" rel="noopener noreferrer">
-                <i className="bi bi-controller" />
+              <a href="#" aria-label="Rayleigh Studios on Discord" title="Discord">
+                <i className="bi bi-discord" aria-hidden="true" />
+              </a>
+              <a
+                href={steamLink('dont-crack')}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Don't Crack! on Steam"
+                title="Don't Crack! on Steam"
+              >
+                <i className="bi bi-steam" aria-hidden="true" />
               </a>
             </div>
             <p className="mt-3 mb-0">&copy; 2025 Rayleigh Studios. All rights reserved.</p>

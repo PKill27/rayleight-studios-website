@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import PressAssetItem from '../components/press/PressAssetItem';
-import useDocumentTitle from '../hooks/useDocumentTitle';
+import MediaContacts from '../components/press/MediaContacts';
+import { steamLink } from '../data/games';
 
 const MEDIA_ASSETS = [
   {
@@ -32,7 +33,11 @@ const MEDIA_ASSETS = [
   {
     label: 'Announcement trailer',
     links: [
-      { href: '/images/BowlBig/GIFS/trailer.mp4', text: 'Announcement Trailer (MP4)' },
+      {
+        href: '/images/BowlBig/GIFS/trailer.mp4',
+        text: 'Announcement Trailer (MP4)',
+        poster: '/images/BowlBig/BowlBigCapsules/02-main-capsule.png',
+      },
     ],
   },
   {
@@ -44,8 +49,6 @@ const MEDIA_ASSETS = [
 ];
 
 export default function BowlBigPressRelease() {
-  useDocumentTitle('Bowl Big Announcement Trailer | Rayleigh Studios');
-
   return (
     <div className="container press-release">
       <div className="press-header">
@@ -125,7 +128,7 @@ export default function BowlBigPressRelease() {
         <p>
           Gamers ready to watch their scores explode can check out the game and{' '}
           <a
-            href="https://store.steampowered.com/app/4691240/Bowl_Big/"
+            href={steamLink('bowl-big')}
             target="_blank"
             rel="noopener noreferrer"
             style={{ color: 'var(--accent-blue)' }}
@@ -158,40 +161,10 @@ export default function BowlBigPressRelease() {
           </p>
         </div>
 
-        <div className="press-boilerplate" style={{ marginTop: '2rem' }}>
-          <h3>Media Contacts</h3>
-          <p style={{ color: 'var(--text-muted)', lineHeight: 1.8, margin: 0 }}>
-            <strong>Steam Page:</strong>{' '}
-            <a
-              href="https://store.steampowered.com/app/4691240/Bowl_Big/"
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{ color: 'var(--accent-blue)' }}
-            >
-              store.steampowered.com/app/4691240/Bowl_Big
-            </a>
-            <br />
-            <strong>Press Kit:</strong>{' '}
-            <Link to="/bowl-big-press-release" style={{ color: 'var(--accent-blue)' }}>
-              rayleighstudios.com/bowl-big-press-release
-            </Link>
-            <br />
-            <strong>Email:</strong>{' '}
-            <a href="mailto:press@rayleighstudios.com" style={{ color: 'var(--accent-blue)' }}>
-              press@rayleighstudios.com
-            </a>
-            <br />
-            <strong>YouTube:</strong>{' '}
-            <a
-              href="https://www.youtube.com/@Rayleigh-Studios"
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{ color: 'var(--accent-blue)' }}
-            >
-              @Rayleigh-Studios
-            </a>
-          </p>
-        </div>
+        <MediaContacts
+          game="bowl-big"
+          pressKitPath="/bowl-big-press-release"
+        />
 
         <div className="press-media-assets">
           <h3>Media Assets Available</h3>

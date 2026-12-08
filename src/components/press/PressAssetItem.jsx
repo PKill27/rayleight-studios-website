@@ -1,131 +1,146 @@
-import { useState, useRef, useEffect } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
+import assetMeta from '../../data/pressAssetMeta.json';
 
-function AssetPreviewModal({ src, type, isOpen, onClose }) {
+const VIDEO_EXT = ['mp4', 'webm', 'mov'];
+const IMAGE_EXT = ['png', 'jpg', 'jpeg', 'gif', 'svg', 'webp'];
+
+function formatBytes(bytes) {
+  if (bytes < 1_000_000) return `${Math.max(1, Math.round(bytes / 1000))} KB`;
+  const mb = bytes / 1_000_000;
+  return `${mb < 10 ? mb.toFixed(1) : Math.round(mb)} MB`;
+}
+
+// Everything the tile and the preview need to know about one file.
+// Size, dimensions and thumbnails come from scripts/optimize_media.py;
+// a file the script has not seen yet still works, with less detail.
+function describeAsset({ href, text, poster }) {
+  const ext = href.split('.').pop().toLowerCase();
+  const kind = VIDEO_EXT.includes(ext) ? 'video' : IMAGE_EXT.includes(ext) ? 'image' : 'file';
+  const meta = assetMeta[href] ?? {};
+  const detail = [ext === 'jpeg' ? 'JPG' : ext.toUpperCase()];
+  if (meta.width) detail.push(`${meta.width}×${meta.height}`);
+  if (meta.bytes) detail.push(formatBytes(meta.bytes));
+
+  return {
+    href,
+    text,
+    kind,
+    detail: detail.join(' · '),
+    thumb: poster ? assetMeta[poster]?.thumb ?? poster : meta.thumb,
+    preview: meta.preview ?? href,
+  };
+}
+
+function AssetPreviewDialog({ asset, onClose }) {
+  const dialogRef = useRef(null);
+  const titleId = useId();
+
   useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
-    return () => {
-      document.body.style.overflow = '';
-    };
-  }, [isOpen]);
-
-  if (!isOpen) return null;
-
-  const isVideo = type === 'video';
-  const isImage = type === 'image' || type === 'gif';
+    const dialog = dialogRef.current;
+    if (asset && !dialog.open) dialog.showModal();
+    if (!asset && dialog.open) dialog.close();
+  }, [asset]);
 
   return (
-    <div
-      className="asset-preview-modal"
-      onClick={onClose}
-      style={{
-        position: 'fixed',
-        top: 0,
-        left: 0,
-        right: 0,
-        bottom: 0,
-        backgroundColor: 'rgba(0, 0, 0, 0.9)',
-        zIndex: 9999,
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: '2rem',
-        cursor: 'pointer',
+    <dialog
+      ref={dialogRef}
+      className="asset-preview"
+      aria-labelledby={titleId}
+      onClose={onClose}
+      onClick={(e) => {
+        // A click that lands on the dialog itself is a click on the backdrop.
+        if (e.target === dialogRef.current) dialogRef.current.close();
       }}
     >
-      <button
-        onClick={onClose}
-        style={{
-          position: 'absolute',
-          top: '1rem',
-          right: '1rem',
-          background: 'rgba(255, 255, 255, 0.2)',
-          border: 'none',
-          color: 'white',
-          fontSize: '2rem',
-          width: '3rem',
-          height: '3rem',
-          borderRadius: '50%',
-          cursor: 'pointer',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          zIndex: 10000,
-        }}
-      >
-        ×
-      </button>
-      <div
-        onClick={(e) => e.stopPropagation()}
-        style={{
-          maxWidth: '90vw',
-          maxHeight: '90vh',
-          position: 'relative',
-        }}
-      >
-        {isImage && (
-          <img
-            src={src}
-            alt="Preview"
-            style={{
-              maxWidth: '100%',
-              maxHeight: '90vh',
-              objectFit: 'contain',
-              borderRadius: '8px',
-            }}
-          />
-        )}
-        {isVideo && (
-          <video
-            src={src}
-            controls
-            autoPlay
-            style={{
-              maxWidth: '100%',
-              maxHeight: '90vh',
-              borderRadius: '8px',
-            }}
-          />
-        )}
+      {asset && (
+        <div className="asset-preview-frame">
+          <div className="asset-preview-bar">
+            <div className="asset-preview-heading">
+              <h2 id={titleId} className="asset-preview-title">{asset.text}</h2>
+              <p className="asset-preview-detail">{asset.detail}</p>
+            </div>
+            <a className="press-asset-download" href={asset.href} download>
+              <i className="bi bi-download" aria-hidden="true" />
+              Download
+            </a>
+            <button
+              type="button"
+              className="asset-preview-close"
+              aria-label="Close preview"
+              onClick={() => dialogRef.current.close()}
+            >
+              <i className="bi bi-x-lg" aria-hidden="true" />
+            </button>
+          </div>
+          <div className="asset-preview-stage">
+            {asset.kind === 'video' ? (
+              <video src={asset.href} controls autoPlay playsInline />
+            ) : (
+              <img src={asset.preview} alt={asset.text} />
+            )}
+          </div>
+        </div>
+      )}
+    </dialog>
+  );
+}
+
+function AssetTile({ asset, showMedia, onPreview }) {
+  const canPreview = asset.kind !== 'file';
+
+  return (
+    <li className="press-asset-tile">
+      {canPreview && (
+        <button
+          type="button"
+          className="press-asset-thumb"
+          aria-label={`Preview ${asset.text}`}
+          onClick={() => onPreview(asset)}
+        >
+          {asset.thumb ? (
+            <img src={asset.thumb} alt="" loading="lazy" decoding="async" />
+          ) : asset.kind === 'image' ? (
+            <img src={asset.href} alt="" loading="lazy" decoding="async" />
+          ) : (
+            // No poster: let the browser fetch only enough to show the first frame,
+            // and only once the group has been opened.
+            showMedia && (
+              <video src={`${asset.href}#t=0.1`} preload="metadata" muted playsInline tabIndex={-1} />
+            )
+          )}
+          {asset.kind === 'video' && (
+            <span className="press-asset-play" aria-hidden="true">
+              <i className="bi bi-play-fill" />
+            </span>
+          )}
+        </button>
+      )}
+      <div className="press-asset-caption">
+        <span className="press-asset-name">{asset.text}</span>
+        <span className="press-asset-detail">{asset.detail}</span>
       </div>
-    </div>
+      <a
+        className="press-asset-download"
+        href={asset.href}
+        download
+        aria-label={`Download ${asset.text}, ${asset.detail}`}
+      >
+        <i className="bi bi-download" aria-hidden="true" />
+        Download
+      </a>
+    </li>
   );
 }
 
 export default function PressAssetItem({ label, links }) {
   const [expanded, setExpanded] = useState(false);
-  const [maxHeight, setMaxHeight] = useState(0);
-  const [previewSrc, setPreviewSrc] = useState(null);
-  const [previewType, setPreviewType] = useState(null);
-  const dropdownRef = useRef(null);
+  const [everExpanded, setEverExpanded] = useState(false);
+  const [previewAsset, setPreviewAsset] = useState(null);
+  const panelId = useId();
 
-  useEffect(() => {
-    if (expanded && dropdownRef.current) {
-      setMaxHeight(dropdownRef.current.scrollHeight);
-    } else {
-      setMaxHeight(0);
-    }
-  }, [expanded, links]);
-
-  const getFileType = (href) => {
-    const ext = href.split('.').pop().toLowerCase();
-    if (['mp4', 'webm', 'mov'].includes(ext)) return 'video';
-    if (ext === 'gif') return 'gif';
-    if (['png', 'jpg', 'jpeg', 'svg', 'webp'].includes(ext)) return 'image';
-    return null;
-  };
-
-  const handlePreview = (href, e) => {
-    e.preventDefault();
-    e.stopPropagation();
-    const type = getFileType(href);
-    if (type) {
-      setPreviewType(type);
-      setPreviewSrc(href);
-    }
+  const toggle = () => {
+    setExpanded((open) => !open);
+    setEverExpanded(true);
   };
 
   return (
@@ -135,160 +150,28 @@ export default function PressAssetItem({ label, links }) {
           type="button"
           className={`press-asset-trigger ${expanded ? 'expanded' : ''}`}
           aria-expanded={expanded}
-          onClick={() => setExpanded((e) => !e)}
+          aria-controls={panelId}
+          onClick={toggle}
         >
           {label}
-          <i className="bi bi-chevron-down" />
+          <i className="bi bi-chevron-down" aria-hidden="true" />
         </button>
-        <div
-          ref={dropdownRef}
-          className="press-asset-dropdown"
-          style={{ maxHeight: expanded ? maxHeight : 0 }}
-        >
-          <div
-            className="press-asset-dropdown-content"
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))',
-              gap: '1rem',
-              padding: '1rem',
-            }}
-          >
-            {links.map(({ href, text }) => {
-              const fileType = getFileType(href);
-              const isImage = fileType === 'image' || fileType === 'gif';
-              const isVideo = fileType === 'video';
-
-              if (isImage || isVideo) {
-                return (
-                  <div
-                    key={text}
-                    style={{
-                      position: 'relative',
-                      cursor: 'pointer',
-                      borderRadius: '8px',
-                      overflow: 'hidden',
-                      backgroundColor: 'var(--dark-secondary)',
-                      transition: 'transform 0.2s, box-shadow 0.2s',
-                    }}
-                    onMouseEnter={(e) => {
-                      e.currentTarget.style.transform = 'scale(1.05)';
-                      e.currentTarget.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.3)';
-                    }}
-                    onMouseLeave={(e) => {
-                      e.currentTarget.style.transform = 'scale(1)';
-                      e.currentTarget.style.boxShadow = 'none';
-                    }}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      e.stopPropagation();
-                      const link = document.createElement('a');
-                      link.href = href;
-                      link.download = text;
-                      document.body.appendChild(link);
-                      link.click();
-                      document.body.removeChild(link);
-                    }}
-                    onDoubleClick={(e) => {
-                      e.preventDefault();
-                      e.stopPropagation();
-                      handlePreview(href, e);
-                    }}
-                    title={`Click to download: ${text} (Double-click to preview)`}
-                  >
-                    {isImage && (
-                      <img
-                        src={href}
-                        alt={text}
-                        style={{
-                          width: '100%',
-                          height: 'auto',
-                          display: 'block',
-                        }}
-                        loading="lazy"
-                      />
-                    )}
-                    {isVideo && (
-                      <video
-                        src={href}
-                        style={{
-                          width: '100%',
-                          height: 'auto',
-                          display: 'block',
-                        }}
-                        muted
-                        onMouseEnter={(e) => e.target.play()}
-                        onMouseLeave={(e) => {
-                          e.target.pause();
-                          e.target.currentTime = 0;
-                        }}
-                      />
-                    )}
-                    <div
-                      style={{
-                        position: 'absolute',
-                        bottom: 0,
-                        left: 0,
-                        right: 0,
-                        background: 'linear-gradient(to top, rgba(0,0,0,0.8), transparent)',
-                        padding: '0.5rem',
-                        color: 'white',
-                        fontSize: '0.875rem',
-                        fontWeight: '500',
-                      }}
-                    >
-                      {text}
-                    </div>
-                    <div
-                      style={{
-                        position: 'absolute',
-                        top: '0.5rem',
-                        right: '0.5rem',
-                        background: 'rgba(0, 0, 0, 0.7)',
-                        borderRadius: '50%',
-                        width: '2rem',
-                        height: '2rem',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        color: 'white',
-                      }}
-                    >
-                      <i className="bi bi-download" />
-                    </div>
-                  </div>
-                );
-              }
-
-              return (
-                <a
-                  key={text}
-                  className="press-asset-link"
-                  href={href}
-                  download
-                  style={{
-                    display: 'block',
-                    padding: '0.75rem',
-                    textAlign: 'center',
-                    border: '1px solid var(--border-color)',
-                    borderRadius: '8px',
-                    textDecoration: 'none',
-                    color: 'var(--text-light)',
-                  }}
-                >
-                  <i className="bi bi-download" /> {text}
-                </a>
-              );
-            })}
+        <div id={panelId} className={`press-asset-dropdown ${expanded ? 'is-open' : ''}`}>
+          <div className="press-asset-dropdown-inner">
+            <ul className="press-asset-dropdown-content">
+              {links.map((link) => (
+                <AssetTile
+                  key={link.href}
+                  asset={describeAsset(link)}
+                  showMedia={everExpanded}
+                  onPreview={setPreviewAsset}
+                />
+              ))}
+            </ul>
           </div>
         </div>
       </div>
-      <AssetPreviewModal
-        src={previewSrc}
-        type={previewType}
-        isOpen={!!previewSrc}
-        onClose={() => setPreviewSrc(null)}
-      />
+      <AssetPreviewDialog asset={previewAsset} onClose={() => setPreviewAsset(null)} />
     </>
   );
 }

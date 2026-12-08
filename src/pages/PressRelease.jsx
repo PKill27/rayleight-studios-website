@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import PressAssetItem from '../components/press/PressAssetItem';
-import useDocumentTitle from '../hooks/useDocumentTitle';
+import MediaContacts from '../components/press/MediaContacts';
 
 const MEDIA_ASSETS = [
   { label: 'Game logo', links: [{ href: '/images/DontCrack/Logo.png', text: 'Game Logo (PNG)' }] },
@@ -14,13 +14,12 @@ const MEDIA_ASSETS = [
     { href: '/images/DontCrack/ShortClips/Short Video 6.mp4', text: 'Short Video 6' }
   ] },
   { label: 'High-resolution screenshots', links: [{ href: '/images/DontCrack/Screenshots/1.png', text: 'Screenshot 1' }, { href: '/images/DontCrack/Screenshots/2.png', text: 'Screenshot 2' }, { href: '/images/DontCrack/Screenshots/4.png', text: 'Screenshot 4' }, { href: '/images/DontCrack/Screenshots/5.png', text: 'Screenshot 5' }] },
-  { label: 'Gameplay trailer', links: [{ href: '/images/DontCrack/Don\'t Crack Trailer.mp4', text: 'Gameplay Trailer (MP4)' }] },
+  { label: 'Gameplay trailer', links: [{ href: '/images/DontCrack/Don\'t Crack Trailer.mp4', text: 'Gameplay Trailer (MP4)', poster: '/images/DontCrack/Capsule.png' }] },
   { label: 'Studio logo', links: [{ href: '/images/RayleighStudiosImage.png', text: 'Studio Logo' }] },
   { label: 'Character art', links: [{ href: '/images/DontCrack/Bird.png', text: 'Bird Character' }] },
 ];
 
 export default function PressRelease() {
-  useDocumentTitle("Don't Crack! Press Release | Rayleigh Studios");
   return (
     <div className="container press-release">
       <div className="press-header">
@@ -113,6 +112,11 @@ export default function PressRelease() {
             Rayleigh Studios is an independent game development studio based in Costa Mesa, California led by solo developer Porter Killian. The studio focuses on creating vibrant, cartoon-styled games that blend creativity with technical precision. Don't Crack! is the studio's debut title, marking the beginning of its journey into indie game development. Porter Killian creates both the art and code behind his games, with a background in Computer Science and Art from the University of Pennsylvania. For more information, visit <Link to="/" style={{ color: 'var(--accent-blue)' }}>www.rayleighstudios.com</Link>.
           </p>
         </div>
+
+        <MediaContacts
+          game="dont-crack"
+          pressKitPath="/dontcrack-press-release"
+        />
 
         <div className="press-media-assets">
           <h3>Media Assets Available</h3>

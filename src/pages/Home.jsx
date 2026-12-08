@@ -1,4 +1,6 @@
 import { Link } from 'react-router-dom';
+import ContactForm from '../components/ContactForm';
+import { steamLink } from '../data/games';
 
 export default function Home() {
   return (
@@ -6,9 +8,14 @@ export default function Home() {
       <section id="home" className="hero-section">
         <img
           className="hero-media"
-          src="/images/BowlBig/BowlBigCapsules/08-main-art.png"
+          src="/images/optimized/hero-1920.webp"
+          srcSet="/images/optimized/hero-960.webp 960w, /images/optimized/hero-1920.webp 1920w"
+          sizes="(orientation: portrait) 100vh, 100vw"
+          width="1920"
+          height="1920"
           alt=""
           aria-hidden="true"
+          fetchpriority="high"
         />
         <div className="hero-scrim" aria-hidden="true" />
         <div className="hero-content">
@@ -52,6 +59,9 @@ export default function Home() {
                 <img
                   src="/images/RayleighStudiosImage.png"
                   alt="Rayleigh Studios"
+                  width="1024"
+                  height="576"
+                  loading="lazy"
                   style={{
                     width: '100%',
                     height: 'auto',
@@ -77,39 +87,79 @@ export default function Home() {
           <div className="row g-4 justify-content-center">
             <div className="col-md-6 col-lg-5">
               <div className="game-card">
-                <div className="game-image">
+                <Link to="/bowl-big" className="game-image" tabIndex={-1} aria-hidden="true">
                   <img
-                    src="/images/BowlBig/BowlBigCapsules/02-main-capsule.png"
+                    src="/images/optimized/card-bowl-big-1232.webp"
+                    srcSet="/images/optimized/card-bowl-big-640.webp 640w, /images/optimized/card-bowl-big-1232.webp 1232w"
+                    sizes="(min-width: 768px) 480px, 100vw"
+                    width="1232"
+                    height="706"
+                    loading="lazy"
                     alt="Bowl Big"
                   />
-                </div>
+                </Link>
                 <div className="game-content">
-                  <h4>Bowl Big</h4>
+                  <h3 className="h4"><Link to="/bowl-big">Bowl Big</Link></h3>
                   <p>
                     An incremental bowling game where your goal is simple: make your score as big as possible. Upgrade pins, unlock multipliers, and keep chasing a bigger throw.
                   </p>
-                  <Link to="/bowl-big-press-release" className="btn btn-outline-pink">
-                    Press Kit
-                  </Link>
+                  <div className="game-actions">
+                    <a
+                      href={steamLink('bowl-big')}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-primary"
+                    >
+                      <i className="bi bi-steam" aria-hidden="true" />
+                      Wishlist on Steam
+                    </a>
+                    <Link
+                      to="/bowl-big-press-release"
+                      className="btn btn-outline-light"
+                      aria-label="Press Kit for Bowl Big"
+                    >
+                      Press Kit
+                    </Link>
+                  </div>
                 </div>
               </div>
             </div>
             <div className="col-md-6 col-lg-5">
               <div className="game-card">
-                <div className="game-image">
+                <Link to="/dont-crack" className="game-image" tabIndex={-1} aria-hidden="true">
                   <img
-                    src="/images/dont-crack-game.jpg"
+                    src="/images/optimized/card-dont-crack-1232.webp"
+                    srcSet="/images/optimized/card-dont-crack-640.webp 640w, /images/optimized/card-dont-crack-1232.webp 1232w"
+                    sizes="(min-width: 768px) 480px, 100vw"
+                    width="1232"
+                    height="706"
+                    loading="lazy"
                     alt="Don't Crack! Game Screenshot"
                   />
-                </div>
+                </Link>
                 <div className="game-content">
-                  <h4>Don't Crack!</h4>
+                  <h3 className="h4"><Link to="/dont-crack">Don't Crack!</Link></h3>
                   <p>
-                    A vibrant, rage-inducing platformer where you fly as an unhatched chick navigating the world from inside its fragile eggshell. Master precision controls, race the clock, and try not to crack!
+                    A vibrant rage platformer where you fly as an unhatched chick navigating the world from inside its fragile eggshell. Master precision controls, race the clock, and try not to crack!
                   </p>
-                  <Link to="/dontcrack-press-release" className="btn btn-outline-pink">
-                    Press Kit
-                  </Link>
+                  <div className="game-actions">
+                    <a
+                      href={steamLink('dont-crack')}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-primary"
+                    >
+                      <i className="bi bi-steam" aria-hidden="true" />
+                      Play on Steam
+                    </a>
+                    <Link
+                      to="/dontcrack-press-release"
+                      className="btn btn-outline-light"
+                      aria-label="Press Kit for Don't Crack!"
+                    >
+                      Press Kit
+                    </Link>
+                  </div>
                 </div>
               </div>
             </div>
@@ -128,7 +178,8 @@ export default function Home() {
           <div className="row g-4 justify-content-center">
             <div className="col-lg-8">
               <div className="team-card">
-                <h3 className="mb-3">Porter Killian — Lead Developer</h3>
+                <h3 className="team-name">Porter Killian</h3>
+                <p className="team-role">Lead Developer</p>
                 <p className="mb-0">
                   Porter is the lead developer and creator of our games. He earned his bachelor's degree in Computer Science with a minor in Art from the University of Pennsylvania, combining creativity and logic in everything he builds.
                 </p>
@@ -136,7 +187,8 @@ export default function Home() {
             </div>
             <div className="col-lg-8">
               <div className="team-card">
-                <h3 className="mb-3">Catherine Killian — Marketing</h3>
+                <h3 className="team-name">Catherine Killian</h3>
+                <p className="team-role">Marketing</p>
                 <p className="mb-0">Catherine drives the strategy that shares our games with players. She ensures that compelling gameplay experiences find their perfect audience, helping the studio turn hidden potential into vibrant player communities.</p>
               </div>
             </div>
@@ -156,55 +208,7 @@ export default function Home() {
           </div>
           <div className="row">
             <div className="col-lg-8 mx-auto">
-              <form
-                className="contact-form"
-                action="https://formspree.io/f/xzdvvnoa"
-                method="POST"
-              >
-                <div className="row g-3">
-                  <div className="col-md-6">
-                    <input
-                      type="text"
-                      name="name"
-                      className="form-control"
-                      placeholder="Your Name"
-                      required
-                    />
-                  </div>
-                  <div className="col-md-6">
-                    <input
-                      type="email"
-                      name="email"
-                      className="form-control"
-                      placeholder="Your Email"
-                      required
-                    />
-                  </div>
-                  <div className="col-12">
-                    <input
-                      type="text"
-                      name="subject"
-                      className="form-control"
-                      placeholder="Subject"
-                      required
-                    />
-                  </div>
-                  <div className="col-12">
-                    <textarea
-                      name="message"
-                      className="form-control"
-                      rows="5"
-                      placeholder="Your Message"
-                      required
-                    />
-                  </div>
-                  <div className="col-12 text-center">
-                    <button type="submit" className="btn btn-primary btn-lg">
-                      Send Message
-                    </button>
-                  </div>
-                </div>
-              </form>
+              <ContactForm />
               <div className="contact-info text-center mt-5">
                 <div className="row justify-content-center">
                   <div className="col-md-4 mb-4 mb-md-0 me-md-5">
