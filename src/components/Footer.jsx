@@ -20,7 +20,13 @@ export default function Footer() {
               >
                 <i className="bi bi-youtube" aria-hidden="true" />
               </a>
-              <a href="#" aria-label="Rayleigh Studios on Discord" title="Discord">
+              <a
+                href="https://discord.gg/D3CtudAedZ"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Rayleigh Studios on Discord"
+                title="Discord"
+              >
                 <i className="bi bi-discord" aria-hidden="true" />
               </a>
               <a
