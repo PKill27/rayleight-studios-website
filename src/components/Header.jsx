@@ -5,6 +5,7 @@ const NAV_LINKS = [
   { to: '/#home', label: 'Home' },
   { to: '/#about', label: 'About' },
   { to: '/#games', label: 'Games' },
+  { to: '/devlog', label: 'Devlog' },
   { to: '/#team', label: 'Team' },
   { to: '/#contact', label: 'Contact' },
 ];

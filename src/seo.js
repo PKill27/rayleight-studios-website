@@ -1,4 +1,5 @@
 import { GAMES } from './data/games';
+import devlog from './data/devlog.json';
 
 // What search engines and link previews are told about each page.
 // scripts/prerender.mjs writes this into each page's HTML at build time;
@@ -63,6 +64,21 @@ const pressRelease = ({ game, headline, description, datePublished }) => ({
 
 const [bowlBig, dontCrack] = GAMES;
 
+// Each upload on the Devlog page, described so search engines can list it as a video.
+const devlogVideos = [...devlog.shorts, ...devlog.videos].map((video, index) => ({
+  '@type': 'ListItem',
+  position: index + 1,
+  item: {
+    '@type': 'VideoObject',
+    name: video.title,
+    description: video.summary || video.title,
+    thumbnailUrl: video.thumbnail,
+    uploadDate: video.published,
+    url: `https://www.youtube.com/watch?v=${video.id}`,
+    embedUrl: `https://www.youtube.com/embed/${video.id}`,
+  },
+}));
+
 export const PAGES = {
   '/': {
     title: `${SITE_NAME} | Indie game studio behind Bowl Big and Don't Crack!`,
@@ -72,6 +88,19 @@ export const PAGES = {
     schema: { '@type': 'WebSite', name: SITE_NAME, url: SITE_URL, publisher: { '@id': STUDIO['@id'] } },
   },
   ...gamePages,
+  '/devlog': {
+    title: `Devlog: the making of Bowl Big and Don't Crack! | ${SITE_NAME}`,
+    description:
+      "Trailers, devlogs and short updates from the making of Bowl Big, an incremental bowling game, and Don't Crack!, a rage platformer. New videos from Rayleigh Studios' YouTube channel.",
+    image: '/images/optimized/og/home.jpg',
+    schema: {
+      '@type': 'CollectionPage',
+      name: `${SITE_NAME} devlog`,
+      url: `${SITE_URL}/devlog`,
+      publisher: { '@id': STUDIO['@id'] },
+      mainEntity: { '@type': 'ItemList', itemListElement: devlogVideos },
+    },
+  },
   '/bowl-big-press-release': pressRelease({
     game: bowlBig,
     headline:
